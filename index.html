@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twitter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Everything you'd want to change (names, pictures, tweets) is in config.js -->
+  <div class="layout">
+
+    <!-- ===== LEFT SIDEBAR ===== -->
+    <aside class="sidebar-left">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M23.6 4.6c-.9.4-1.8.6-2.8.8 1-.6 1.8-1.6 2.1-2.7-.9.6-2 1-3.1 1.2a4.9 4.9 0 0 0-8.4 4.5C7.4 8.2 3.8 6.3 1.4 3.3a4.9 4.9 0 0 0 1.5 6.6c-.8 0-1.6-.3-2.2-.6 0 2.4 1.7 4.4 3.9 4.8-.7.2-1.5.2-2.2.1.6 2 2.4 3.4 4.6 3.4A9.9 9.9 0 0 1 0 19.5 14 14 0 0 0 7.5 21.7c9.1 0 14-7.5 14-14v-.6c1-.7 1.8-1.6 2.1-2.5z"/></svg>
+      </div>
+      <nav class="nav">
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 3 3 10v11h6v-6h6v6h6V10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Home</span></a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><path d="M9 3 7 21M17 3l-2 18M4 8h17M3 16h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Explore</span></a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Notifications</span></a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Messages</span></a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Bookmarks</span></a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8"/></svg><span>Lists</span></a>
+        <a href="#" class="nav-item active"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span>Profile</span></a>
+        <a href="#" class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="12" r="1.2"/></svg><span>More</span></a>
+      </nav>
+      <button class="btn-tweet" id="openCompose">Tweet</button>
+
+      <div class="account" id="meAccount"><!-- filled from config.js --></div>
+    </aside>
+
+    <!-- ===== MAIN COLUMN ===== -->
+    <main class="main">
+      <header class="topbar">
+        <button class="back" aria-label="Back">
+          <svg viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div>
+          <div class="topbar-name" id="topName"></div>
+          <div class="topbar-count"><span id="tweetCount"></span> Tweets</div>
+        </div>
+      </header>
+
+      <div class="banner" id="banner">
+        <div class="milkyway"></div>
+        <div class="stars"></div>
+        <div class="dunes"></div>
+        <span class="banner-title" id="bannerText"></span>
+      </div>
+
+      <div class="profile">
+        <div class="profile-top">
+          <div id="profilePic"></div>
+          <div class="profile-actions">
+            <button class="btn-icon" aria-label="More">···</button>
+            <button class="btn-follow" id="mainFollow">Follow</button>
+          </div>
+        </div>
+
+        <h2 class="profile-name" id="profileName"></h2>
+        <div class="handle" id="profileHandle"></div>
+
+        <p class="bio" id="bio"></p>
+
+        <div class="meta">
+          <span class="meta-item" id="websiteItem">
+            <svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <a id="website" target="_blank"></a>
+          </span>
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span id="joined"></span>
+          </span>
+        </div>
+        <div class="stats">
+          <span><b id="following"></b> Following</span>
+          <span><b id="followers"></b> Followers</span>
+        </div>
+        <div class="followed-by" id="followedBy"></div>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab active">Tweets</button>
+        <button class="tab">Tweets &amp; replies</button>
+        <button class="tab">Media</button>
+        <button class="tab">Likes</button>
+      </div>
+
+      <div id="feed"></div>
+    </main>
+
+    <!-- ===== RIGHT SIDEBAR ===== -->
+    <aside class="sidebar-right">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2"/></svg>
+        <input type="text" placeholder="Search Twitter" />
+      </div>
+
+      <div class="media-grid" id="mediaGrid">
+        <div class="m m1"><div class="planet earth"></div></div>
+        <div class="m m2"></div>
+        <div class="m m3"></div>
+        <div class="m m4"><div class="planet globe"></div></div>
+        <div class="m m5"></div>
+        <div class="m m6"><div class="clock"></div></div>
+      </div>
+
+      <div class="card">
+        <h3>You might like</h3>
+        <div id="suggestions"></div>
+        <a href="#" class="more">Show more</a>
+      </div>
+
+      <div class="card">
+        <h3>Trends for you</h3>
+        <div id="trends"></div>
+        <a href="#" class="more">Show more</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===== COMPOSE MODAL ===== -->
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <button class="close" id="closeCompose" aria-label="Close">✕</button>
+      <div class="compose">
+        <div id="composePic"></div>
+        <textarea id="composeText" maxlength="280" placeholder="What's happening?"></textarea>
+      </div>
+      <div class="compose-foot">
+        <span id="charCount">280</span>
+        <button class="btn-tweet sm" id="sendTweet" disabled>Tweet</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
