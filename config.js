@@ -20,8 +20,8 @@ const PROFILE = {
   avatarLetter: "W",              // shown if there's no picture
   banner: "images/bannerz.jpg",                     // e.g. "images/banner.jpg"
   bannerText: "",        // text in the banner corner ("" to hide)
-  bio: "Let's set knowledge free.\nGot a question? w.wiki/b3f",   // \n = new line
-  website: "wikipedia.org",
+  bio: "The coolest quantum discussions",   // \n = new line
+  website: "https://pleyergamedev.github.io/quantumgaming/",
   joined: "October 2009",
   following: 762,
   followers: 616400,
